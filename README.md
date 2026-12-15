@@ -1,71 +1,83 @@
-# Ditty Cards MCP: animated e-cards in Claude, ChatGPT and other AI assistants
+# Ditty Card Finder: animated e-cards in Claude, ChatGPT and other MCP clients
 
-**Ditty Card Finder** is the official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) connector for [Ditty Cards](https://ditty.studio/?utm_source=github&utm_medium=readme&utm_campaign=card-finder), the animated e-card site where a 3D character dances (and on some cards sings) to a song, then opens to your message.
+Ditty Card Finder is the hosted [Model Context Protocol (MCP)](https://modelcontextprotocol.io) connector for [Ditty Cards](https://ditty.studio/). Find an animated e-card by occasion, character or mood, get help writing a personal message, and open a preview on Ditty. Cards feature 3D characters dancing to music; some characters also sing.
 
-Ask your AI assistant for a card idea, pick one from the previews in the chat, write the message together, and get a link that opens the card on ditty.studio with everything filled in. You can preview it for free. Nothing is bought or sent from the chat.
+> Find three funny birthday e-cards for my gran who loves sloths. Keep them family-friendly and let me choose before you make a draft link.
 
-📖 **Full docs:** https://ditty.studio/card-finder
+## Connect Ditty Card Finder
 
-## Add it
+- **Server URL:** `https://ditty.studio/mcp`
+- **Transport:** Streamable HTTP
+- **Authentication:** None for the connector. The website has its own steps for finishing a card.
+- **What happens in chat:** Find cards, suggest a message and prepare a draft. Chat cannot pay for, send or schedule a card.
 
-Server URL (Streamable HTTP, no sign-in):
+### Claude
 
-```
-https://ditty.studio/mcp
-```
+1. Open [Claude → Customize → Connectors](https://claude.ai/customize/connectors) and choose **Add custom connector**.
+2. Name it **Ditty Card Finder**, paste `https://ditty.studio/mcp`, and add it.
+3. Enable the connector from the tools menu in a chat and try the prompt above.
 
-**Claude** (claude.ai, desktop, mobile)
-1. Settings → Connectors → **Add custom connector**.
-2. Paste `https://ditty.studio/mcp` and save.
-3. In a chat, switch on **Ditty Card Finder** from the tools menu.
+### ChatGPT
 
-**ChatGPT**
-1. Plugins → the **+** button → **Add custom MCP server**.
-2. Paste `https://ditty.studio/mcp` and choose **No authentication**.
-3. In a chat, type **@** and pick **Ditty Card Finder**.
+If your account supports custom remote MCP servers, open the [ChatGPT plugins page](https://chatgpt.com/plugins), choose **Add custom MCP server**, paste the URL and select **No authentication**. Create and install it as a personal plugin, then select **Ditty Card Finder** in a chat. This is manual setup, not a directory listing.
 
-**Claude Code / any MCP client**
+### Claude Code and other MCP clients
+
+For Claude Code:
 
 ```bash
 claude mcp add --transport http ditty-cards https://ditty.studio/mcp
 ```
 
+For clients using an `mcpServers` JSON configuration, use this as a starting point. Configuration keys vary by client.
+
 ```json
 {
   "mcpServers": {
-    "ditty-cards": { "type": "http", "url": "https://ditty.studio/mcp" }
+    "ditty-cards": {
+      "type": "http",
+      "url": "https://ditty.studio/mcp"
+    }
   }
 }
 ```
 
-## Try asking
+See Ditty’s [hosted Card Finder documentation](https://ditty.studio/card-finder).
 
-- "Find me a funny birthday card for my gran who loves sloths."
-- "A Christmas card for my team, something upbeat."
-- "Turn my dog into a Christmas card."
-- "Write a short thank-you message for my neighbour and give me the card link."
+## Prompt guides and card message examples
 
-## Tools
+These guides give you prompts to copy, short messages to adapt and links to the relevant cards.
 
-| Tool | What it does | Writes? |
+| What you’re making | Start here |
+| --- | --- |
+| Birthday card | [Birthday prompts and messages](guides/birthday-card-prompts.md) |
+| Thank-you card | [Thank-you prompts and messages](guides/thank-you-card-prompts.md) |
+| Christmas card for someone far away | [Christmas card prompts](guides/christmas-card-prompts.md) |
+| Team leaving card | [Group leaving-card prompts](guides/group-leaving-card-prompts.md) |
+| Card starring your own dog or cat | [Pet card prompts](guides/pet-card-prompts.md) |
+
+On Ditty: [Browse cards by occasion](https://ditty.studio/occasions/any) · [See all card wording guides](https://ditty.studio/guides)
+
+## How to get a good result
+
+1. **Find a card.** Say who it’s for, the occasion and the tone. Add a character, music style or preference for family-friendly songs. If you want options that are free to send, ask for those specifically; availability can change.
+2. **Write the message.** Give the assistant one real detail and ask for two or three versions. The message can be up to 280 characters. Provide recipient and sender names separately if you want them on the card.
+3. **Preview before you share.** After choosing the card and wording, ask for a draft link. Open it on Ditty and check the performance, names and message. Finish on the site, then share the **finished card link**, not the draft. See [how to send an e-card](https://ditty.studio/guides/how-to-send-an-ecard).
+
+## MCP tools
+
+| Tool | What it does | Changes anything? |
 | --- | --- | --- |
-| `find_cards` | Searches the Ditty shop by occasion or words ("cat", "rock") and shows card previews in the chat. Each card says whether the character sings and dances or just dances. Cards with sweary songs stay out unless you ask for them. | No |
-| `make_card_link` | Saves the card you picked with the recipient's name, the message and the sender, and returns a short private link (`ditty.studio/d/…`) that opens it, filled in, on ditty.studio. | Saves a draft |
-| `star_your_pet` | Explains how to turn your own pet into the card's star on ditty.studio/pet, suggests songs for the occasion, and returns links to start. You upload the photo on the site, never in the chat. | No |
+| `find_cards` | Finds cards by occasion or keyword. Shows previews in compatible clients and distinguishes singing cards from dance-only cards. | No |
+| `make_card_link` | Creates a draft with your selected card, names and wording, and gives you a link to preview it on Ditty. | Saves a draft when draft storage is available |
+| `star_your_pet` | Suggests how to make a card starring your pet on Ditty and can suggest suitable songs for the occasion. You upload the photo on the site, not in chat. | No |
 
-Card previews render in the chat as an [MCP App](https://github.com/modelcontextprotocol/ext-apps) (`text/html;profile=mcp-app`) where the host supports it.
+Card previews use [MCP Apps](https://github.com/modelcontextprotocol/ext-apps). If a client doesn’t render the card picker or its buttons, ask the assistant for the options in text or ask it to show the preview URL.
 
-## Privacy
+## Privacy and support
 
-- Searching keeps nothing.
-- A card link keeps three things: the recipient's name, the message and the sender's name. They're stored with the card and the chat app the link came from, behind a private code, and deleted after 30 days.
-- There's no account, no email address and no payment in the chat.
-- See the [privacy policy](https://ditty.studio/privacy) and the [terms](https://ditty.studio/terms).
+- Card search doesn’t create a card draft. There’s no Ditty sign-in, email address or payment required inside the chat.
+- Saved drafts keep the selected card, message, sender, recipient and source metadata for 30 days. Treat a draft as private: anyone you give the link to may be able to open it. If draft storage is unavailable, the fallback maker link may contain the names and message in its URL.
+- Read Ditty’s [privacy notice](https://ditty.studio/privacy) and [terms](https://ditty.studio/terms). For help, email **hello@ditty.studio** or open a GitHub issue. Don’t paste private draft links, names, messages or photos into public issues.
 
-## Support
-
-Email **hello@ditty.studio**, or open an issue in this repo.
-
----
-
-This repo holds the docs for the hosted connector. The server runs at ditty.studio and its source is not public.
+This repository contains documentation for the hosted connector. Its server source is not in this repository.
