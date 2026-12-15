@@ -64,6 +64,22 @@ On Ditty: [Browse cards by occasion](https://ditty.studio/occasions/any) · [See
 2. **Write the message.** Give the assistant one real detail and ask for two or three versions. The message can be up to 280 characters. Provide recipient and sender names separately if you want them on the card.
 3. **Preview before you share.** After choosing the card and wording, ask for a draft link. Open it on Ditty and check the performance, names and message. Finish on the site, then share the **finished card link**, not the draft. See [how to send an e-card](https://ditty.studio/guides/how-to-send-an-ecard).
 
+## See it in action
+
+A worked example in Claude, from choosing a Christmas card to watching the preview on Ditty. The screens and prices shown are examples; they may vary by host, region and card.
+
+### 1. Pick a card in chat
+
+![Claude chat displaying a row of Ditty Christmas e-cards with Pick this and See it buttons](assets/card-finder/claude-card-results.webp)
+
+### 2. Open your personalised draft on Ditty
+
+![Ditty's card maker with the recipient, sender and Christmas message filled in beside the dog card](assets/card-finder/ditty-personalisation.webp)
+
+### 3. Play the preview
+
+![A dancing dachshund in a Christmas post room with lyrics over the card preview](assets/card-finder/dancing-dog-preview.webp)
+
 ## MCP tools
 
 | Tool | What it does | Changes anything? |
