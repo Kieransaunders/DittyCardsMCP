@@ -56,6 +56,8 @@ These guides give you prompts to copy, short messages to adapt and links to the 
 | Team leaving card | [Group leaving-card prompts](guides/group-leaving-card-prompts.md) |
 | Card starring your own dog or cat | [Pet card prompts](guides/pet-card-prompts.md) |
 
+Still choosing where to send from? [10 e-card sites compared](guides/e-card-sites-compared.md) shows what's free, how you pay and the catch with each one, ours included.
+
 On Ditty: [Browse cards by occasion](https://ditty.studio/occasions/any) · [See all card wording guides](https://ditty.studio/guides)
 
 ## How to get a good result
